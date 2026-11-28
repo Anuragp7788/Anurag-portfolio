@@ -29,6 +29,7 @@ function useRoute() {
 const nav = [
   { label: "Home", path: "/" },
   { label: "Projects", path: "/projects" },
+  { label: "Services", path: "/services" },
   { label: "Experience", path: "/experience" },
   { label: "About", path: "/about" },
 ];
@@ -75,46 +76,52 @@ function ProjectCard({ project, navigate }: { project: Project; navigate: (path:
   return <article className="project-card"><button className="project-art" onClick={() => navigate(`/projects/${project.slug}`)} aria-label={`Open ${project.title}`}><div className={`art-pattern art-${project.visual}`}><span>{project.number}</span><div className="art-lines"><i/><i/><i/><i/></div><strong>{project.visualLabel}</strong></div><span className="card-open"><ArrowUpRight size={18}/></span></button><div className="project-meta"><span className="eyebrow">{project.category}</span><span className="project-status">{project.status}</span></div><h3>{project.title}</h3><p className="muted">{project.summary}</p><div className="tag-row">{project.tools.slice(0, 4).map(t => <Tag key={t}>{t}</Tag>)}</div><button className="text-link" onClick={() => navigate(`/projects/${project.slug}`)}>Explore case study <ArrowRight size={15}/></button></article>;
 }
 function Home({ navigate, onOpenResume }: { navigate: (path: string) => void; onOpenResume: () => void }) {
-  return <main className="quiet-home"><div className="ambient-orb ambient-orb-one"/><div className="ambient-orb ambient-orb-two"/><div className="ambient-ring ambient-ring-one"/><div className="ambient-ring ambient-ring-two"/>
-    <section className="quiet-hero page-shell quiet-hero-redesign">
-      <div className="quiet-hero-copy">
-        <p className="quiet-kicker"><span/> ANURAG PARKHE <i>·</i> DATA & BUSINESS ANALYTICS</p>
-        <h1>Making data useful for <em>better business decisions.</em></h1>
-        <p className="quiet-intro">I’m an IIT (BHU) graduate with FinTech analytics experience. I work across SQL, Python and Power BI to uncover what is happening in a business, why it matters, and what to do next.</p>
-        <div className="quiet-actions">
-          <Button onClick={() => navigate("/projects")}>Explore my work <ArrowUpRight size={16}/></Button>
-          <button className="quiet-resume-link" onClick={onOpenResume}>Résumé <ArrowUpRight size={15}/></button>
-        </div>
-        <p className="quiet-opportunity-note">Seeking full-time opportunities in data, business and operations analytics</p>
-        <div className="quiet-meta"><span>SQL · PYTHON · POWER BI</span><span>BUSINESS · PRODUCT · FINTECH</span></div>
+  const serviceCards = [
+    { number: "01", title: "Business & data analysis", detail: "Sales, customer and operational analysis that turns raw information into clear decisions.", tags: "SQL · Excel · Power BI" },
+    { number: "02", title: "Research & decision support", detail: "Market, competitor and product research with structured findings and practical recommendations.", tags: "Research · Strategy · Reporting" },
+    { number: "03", title: "Workflow automation", detail: "Early-stage automation prototypes for repetitive reporting and information workflows.", tags: "n8n · APIs · Applied AI" },
+  ];
+  return <main className="premium-home">
+    <section className="premium-hero">
+      <div className="premium-hero-copy">
+        <p className="premium-eyebrow"><span/> IIT (BHU) · BUSINESS & DATA ANALYTICS</p>
+        <h1>Clarity from data.<br/><em>Direction for business.</em></h1>
+        <p className="premium-intro">I’m Anurag Parkhe. I combine analytical thinking, business context and practical tools to understand performance, uncover opportunities and support better decisions.</p>
+        <div className="premium-hero-actions"><Button onClick={() => navigate("/projects")}>Explore selected work <ArrowUpRight size={16}/></Button><button className="premium-text-action" onClick={onOpenResume}>View résumé <ArrowUpRight size={15}/></button></div>
+        <div className="premium-proof"><span>SQL / PYTHON / POWER BI</span><i/><span>FINTECH EXPERIENCE</span><i/><span>INDEPENDENT CASE STUDIES</span></div>
       </div>
-      <button className="home-feature-panel home-feature-real" onClick={() => navigate("/projects/retail-profitability-inventory-intelligence")} aria-label="Explore retail case study">
-        <div className="home-feature-top"><span>FIELD NOTE 01 / RETAIL INTELLIGENCE</span><span>INDEPENDENT ANALYSIS <ArrowUpRight size={14}/></span></div>
-        <div className="home-feature-image-wrap"><img src="/images/retail-dashboard.webp" alt="Actual Power BI executive overview showing net sales, calculated profit, profit margin, units sold, sales trends, division and store performance"/><span className="home-image-caption">POWER BI EXECUTIVE OVERVIEW</span></div>
-        <div className="home-feature-bottom"><div><span className="home-feature-eyebrow">THE BUSINESS SIGNAL</span><strong>11.22M <i>net sales</i></strong><p>4.96M calculated profit · 44.23% margin · 125K units sold</p></div><span className="home-feature-open">EXPLORE CASE <ArrowUpRight size={16}/></span></div>
-        <p className="home-feature-disclaimer">Independent portfolio analysis · Dataset-based results, not client performance</p>
+      <button className="premium-feature" onClick={() => navigate("/projects/retail-profitability-inventory-intelligence")} aria-label="Open retail profitability and inventory case study">
+        <div className="premium-feature-head"><span>FEATURED CASE STUDY / 01</span><span>OPEN CASE <ArrowUpRight size={14}/></span></div>
+        <div className="premium-feature-image"><img src="/images/retail-dashboard.webp" alt="Retail analytics Power BI dashboard showing sales, profit, margin and store performance"/></div>
+        <div className="premium-feature-foot"><div><span>RETAIL INTELLIGENCE</span><strong>From sales data to business signals</strong></div><ArrowUpRight size={22}/></div>
       </button>
+      <div className="premium-hero-index"><span>PORTFOLIO</span><span>2026 — 2027</span></div>
     </section>
 
-    <section className="quiet-selected page-shell">
-      <div className="quiet-section-top"><p className="quiet-label">SELECTED WORK</p><button className="quiet-view-all" onClick={() => navigate("/projects")}>View all projects <ArrowUpRight size={15}/></button></div>
-      <div className="quiet-project-list">
-        {projects.slice(0,3).map((p,i)=><button className="quiet-project-row" key={p.slug} onClick={() => navigate(`/projects/${p.slug}`)}>
-          <span className="quiet-project-index">0{i+1}</span><span className="quiet-project-name">{p.title}<small>{p.category} · {p.tools.slice(0,3).join(" / ")}</small></span><span className="quiet-project-arrow"><ArrowUpRight size={19}/></span>
+    <section className="premium-work">
+      <div className="premium-section-head"><div><p className="premium-eyebrow">01 / SELECTED WORK</p><h2>Evidence over assumptions.</h2></div><button className="premium-inline-link" onClick={() => navigate("/projects")}>View all projects <ArrowUpRight size={16}/></button></div>
+      <div className="premium-project-grid">
+        {projects.slice(0,3).map((p,i)=><button className="premium-project-card" key={p.slug} onClick={() => navigate(`/projects/${p.slug}`)}>
+          <div className={`premium-project-art premium-art-${i+1}`}><span>0{i+1}</span><ArrowUpRight size={22}/><div className="premium-art-lines"><i/><i/><i/><i/><i/></div><b>{p.visualLabel}</b></div>
+          <div className="premium-project-meta"><span>{p.category}</span><span>{p.tools.slice(0,2).join(" · ")}</span></div>
+          <h3>{p.title}</h3><p>{p.summary}</p><span className="premium-card-link">Explore case study <ArrowRight size={15}/></span>
         </button>)}
       </div>
     </section>
 
-    <section className="quiet-about">
-      <div className="page-shell quiet-about-inner">
-        <p className="quiet-label">A LITTLE ABOUT ME</p>
-        <div><h2>Curious about the problem.<br/><em>Focused on the evidence.</em></h2><p>My background spans engineering, FinTech and independent analytics projects. I’m interested in how customers behave, how products perform and how better analysis can help teams make sharper decisions. I’m also exploring AI and workflow automation to make business processes more efficient.</p><button className="quiet-text-link" onClick={() => navigate("/about")}>More about me <ArrowUpRight size={15}/></button></div>
-      </div>
+    <section className="premium-services">
+      <div className="premium-services-intro"><p className="premium-eyebrow">02 / SERVICES</p><h2>Useful work.<br/><em>Measurable thinking.</em></h2><p>Open to selected freelance projects and collaborations where structured analysis can make a practical difference.</p><button className="premium-inline-link" onClick={() => navigate("/services")}>Explore services <ArrowUpRight size={16}/></button></div>
+      <div className="premium-service-list">{serviceCards.map(item=><button key={item.number} className="premium-service-row" onClick={() => navigate("/services")}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.detail}</p><small>{item.tags}</small></div><ArrowUpRight size={20}/></button>)}</div>
     </section>
 
-    <section className="quiet-contact page-shell">
-      <p className="quiet-label">CAREER & PROJECT ENQUIRIES</p>
-      <div><h2>Open to the right<br/><em>opportunity.</em></h2><div className="quiet-contact-actions"><a href="mailto:anuragparkhe7755@gmail.com?subject=Full-time%20opportunity">Discuss a full-time role <ArrowUpRight size={18}/></a><a href="mailto:anuragparkhe7755@gmail.com?subject=Freelance%20project">Discuss a freelance project <ArrowUpRight size={18}/></a></div></div>
+    <section className="premium-about">
+      <div className="premium-about-mark">AP<span>.</span></div>
+      <div><p className="premium-eyebrow">03 / THE PERSON BEHIND THE WORK</p><h2>Engineering mindset.<br/><em>Commercial curiosity.</em></h2><p>I’m a 2026 B.Tech graduate from IIT (BHU), with experience in FinTech and a strong interest in how products, customers and operations shape business performance. I enjoy turning open-ended questions into structured analysis and clear communication.</p><button className="premium-inline-link" onClick={() => navigate("/about")}>More about me <ArrowUpRight size={16}/></button></div>
+    </section>
+
+    <section className="premium-contact">
+      <div><p className="premium-eyebrow">04 / LET’S WORK TOGETHER</p><h2>Have a question<br/>worth <em>solving?</em></h2></div>
+      <div className="premium-contact-actions"><p>For full-time roles, analytics projects and thoughtful collaborations.</p><a href="mailto:anuragparkhe7755@gmail.com?subject=Opportunity%20or%20project">Start a conversation <ArrowUpRight size={18}/></a><span>ANURAGPARKHE7755@GMAIL.COM</span></div>
     </section>
   </main>;
 }
