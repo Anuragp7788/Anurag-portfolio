@@ -1,7 +1,7 @@
 export interface Project {
   slug: string; number: string; title: string; category: string; summary: string;
   status: string; tools: string[]; visual: string; visualLabel: string;
-  repoUrl?: string; dashboardUrl?: string;
+  repoUrl?: string; dashboardUrl?: string; image?: string; imageAlt?: string;
   problem: string; context: string; approach: string[]; takeaway: string; caveat: string; nextSteps: string[];
 }
 export const projects: Project[] = [
@@ -12,7 +12,7 @@ export const projects: Project[] = [
     summary: "A multi-page Power BI case study analysing retail sales, profitability, returns and a latest product–store inventory snapshot.",
     status: "Power BI report built · local validation completed for core sales and inventory visuals",
     tools: ["Power BI", "DAX", "Power Query", "Python", "SQL", "Excel", "Pandas"],
-    visual: "dashboard", visualLabel: "RETAIL INTELLIGENCE",
+    visual: "dashboard", visualLabel: "RETAIL INTELLIGENCE", image: "/images/retail-dashboard.webp", imageAlt: "Power BI retail sales, profitability and inventory dashboard",
     repoUrl: "https://github.com/Anuragp7788/retail-profitability-inventory-intelligence",
     problem: "How can retail decision-makers understand commercial performance, identify weak-margin sales types and inspect stock exposure across products and stores?",
     context: "This independent case study uses supplied retail sales and inventory CSV files in a fictional multi-store retail scenario. The sales file contains 125,751 transaction rows and the inventory file contains 284,755 historical records. The analysis treats sales performance and the latest inventory position as distinct analytical views; it does not claim a causal link between them or represent results from a real client.",
