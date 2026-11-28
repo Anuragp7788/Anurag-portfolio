@@ -801,3 +801,48 @@ th,td{border-color:var(--line)!important}
 .footer{width:100%!important;max-width:none!important;margin:0!important;padding:42px max(24px,calc((100% - 1280px)/2)) 24px!important;background:var(--paper)!important;color:var(--ink)!important;border-top:1px solid var(--line)!important}
 .footer>div:first-child p,.footer-links a,.footer-links button,.footer>small{color:var(--muted)!important}
 .footer>small{border-color:var(--line)!important}
+
+
+/* Premium spacing, alignment and motion pass */
+.site-header{width:100%;margin:0!important;padding:0!important}
+.site-header .nav-wrap{width:min(1280px,calc(100% - 64px))!important;max-width:1280px!important;margin:0 auto!important;padding:0!important}
+.footer{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;gap:18px 28px!important;width:100%!important;max-width:none!important;margin:0!important;padding:34px max(32px,calc((100% - 1280px)/2)) 20px!important}
+.footer>div:first-child,.footer-links{min-width:0}
+.footer>small{grid-column:1/-1!important;margin:0!important;padding-top:14px!important}
+.quiet-home{margin:0!important;padding:0!important}
+.quiet-hero-redesign{margin:0 auto!important;padding-top:clamp(54px,6vw,88px)!important;padding-bottom:clamp(54px,6vw,88px)!important}
+.quiet-selected{margin-left:auto!important;margin-right:auto!important}
+.quiet-contact{margin-top:0!important;margin-bottom:0!important;padding-top:clamp(64px,7vw,100px)!important;padding-bottom:clamp(64px,7vw,100px)!important}
+.site-header .nav-wrap{min-height:76px!important}
+.wordmark-mark{flex:0 0 auto}
+.nav-links{align-items:center}
+.footer-links{justify-content:flex-end;flex-wrap:wrap}
+.footer>div:first-child p{margin:0!important}
+.footer .wordmark-mark{width:42px;height:42px}
+.quiet-hero-copy{animation:premiumRise .8s cubic-bezier(.2,.7,.2,1) both}
+.home-feature-real{animation:premiumCardIn 1s .12s cubic-bezier(.2,.7,.2,1) both;transform-origin:center}
+.quiet-kicker{animation:premiumFade .65s ease-out both}
+.quiet-selected,.quiet-about,.quiet-contact{animation:premiumFade .85s ease-out both}
+.quiet-project-row{transition:background-color .25s ease,border-color .25s ease,transform .25s ease,padding .25s ease}
+.quiet-project-row:hover{transform:translateX(5px)}
+.home-feature-real img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.home-feature-real:hover img{transform:scale(1.012);filter:saturate(1.04)}
+.nav-contact,.theme-toggle,.quiet-actions .button,.quiet-resume-link{transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
+.nav-contact:hover,.theme-toggle:hover,.quiet-actions .button:hover,.quiet-resume-link:hover{transform:translateY(-2px)}
+.footer-links a,.footer-links button{transition:color .2s ease,transform .2s ease}
+.footer-links a:hover,.footer-links button:hover{color:var(--accent)!important;transform:translateY(-2px)}
+@keyframes premiumRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes premiumCardIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes premiumFade{from{opacity:0}to{opacity:1}}
+@media(max-width:720px){
+ .site-header .nav-wrap{width:calc(100% - 36px)!important;min-height:68px!important}
+ .footer{grid-template-columns:1fr!important;padding:28px 20px 18px!important;gap:16px!important}
+ .footer-links{justify-content:flex-start!important}
+ .footer>small{grid-column:1!important}
+ .quiet-contact{padding-top:58px!important;padding-bottom:58px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .quiet-hero-copy,.home-feature-real,.quiet-kicker,.quiet-selected,.quiet-about,.quiet-contact{animation:none!important}
+ .quiet-project-row,.home-feature-real img,.nav-contact,.theme-toggle,.quiet-actions .button,.quiet-resume-link,.footer-links a,.footer-links button{transition:none!important}
+ .quiet-project-row:hover,.nav-contact:hover,.theme-toggle:hover,.quiet-actions .button:hover,.quiet-resume-link:hover{transform:none!important}
+}
