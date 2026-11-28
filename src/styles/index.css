@@ -1052,3 +1052,15 @@ body,#root,.app,.premium-home{background:var(--paper)!important;color:var(--ink)
 .premium-work,.premium-services{border-color:var(--line)!important}
 .premium-about-mark{border-color:var(--line)!important;color:var(--accent)!important}
 .premium-about-mark span{color:var(--ink)!important}
+
+
+/* Project media frames: genuine screenshots where available, visual explainers otherwise */
+.project-art-media{position:relative;display:block;width:100%;height:220px;padding:0;overflow:hidden;background:var(--surface-soft)!important;border:0}
+.project-art-media>img,.case-art-media>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.project-art-media:hover>img{transform:scale(1.035)}
+.project-art-media .art-pattern{height:100%;min-height:220px;border-radius:0}
+.project-art-media .card-open{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(20,25,22,.78);color:#f6f2e9;backdrop-filter:blur(8px)}
+.case-art-media{height:clamp(240px,38vw,480px);overflow:hidden;border:1px solid var(--line);background:var(--surface-soft)}
+.case-art-media>img{object-fit:contain;background:var(--surface-soft)}
+.case-art-media .art-pattern{height:100%;min-height:240px}
+@media(max-width:600px){.project-art-media{height:190px}.project-art-media .art-pattern{min-height:190px}}
