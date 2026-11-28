@@ -972,3 +972,83 @@ html,body,#root,.app{background:var(--paper)!important;color:var(--ink)!importan
  .premium-hero-copy,.premium-feature,.premium-work,.premium-services,.premium-about,.premium-contact{animation:none!important}
  .premium-feature,.premium-feature-image img,.premium-project-card,.premium-service-row{transition:none!important}
 }
+
+
+/* Final colour direction: warm stone / antique brass in light mode,
+   midnight charcoal / champagne in dark mode. Colour-only refinement. */
+:root{
+ --paper:#f3f0e9;
+ --white:#fbf9f4;
+ --ink:#25241f;
+ --muted:#716e65;
+ --line:#ddd7cb;
+ --accent:#94734f;
+ --blue:#94734f;
+ --navy:#e8e1d6;
+ --surface-soft:#ebe6dc;
+ --surface-raised:#f8f5ee;
+ --shadow:0 24px 70px rgba(45,38,27,.09);
+ color-scheme:light;
+}
+:root[data-theme="light"]{
+ --paper:#f3f0e9;
+ --white:#fbf9f4;
+ --ink:#25241f;
+ --muted:#716e65;
+ --line:#ddd7cb;
+ --accent:#94734f;
+ --blue:#94734f;
+ --navy:#e8e1d6;
+ --surface-soft:#ebe6dc;
+ --surface-raised:#f8f5ee;
+ --shadow:0 24px 70px rgba(45,38,27,.09);
+ color-scheme:light;
+}
+:root[data-theme="dark"]{
+ --paper:#17171a;
+ --white:#222226;
+ --ink:#f1eee7;
+ --muted:#b3ada3;
+ --line:#39383a;
+ --accent:#c9ad83;
+ --blue:#c9ad83;
+ --navy:#29272a;
+ --surface-soft:#2b292c;
+ --surface-raised:#252428;
+ --shadow:0 24px 70px rgba(0,0,0,.28);
+ color-scheme:dark;
+}
+body,#root,.app,.premium-home{background:var(--paper)!important;color:var(--ink)!important}
+.site-header{background:color-mix(in srgb,var(--paper) 94%,transparent)!important;border-color:var(--line)!important}
+.nav-link{color:var(--muted)!important}
+.nav-link:hover,.nav-link.active{color:var(--accent)!important}
+.theme-toggle{background:var(--white)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.nav-contact{background:var(--ink)!important;color:var(--paper)!important}
+.premium-hero:before{background:radial-gradient(ellipse at 35% 42%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 68%)!important}
+.premium-feature,.premium-project-card{background:var(--white)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.premium-feature-head,.premium-project-meta{color:var(--muted)!important}
+.premium-feature-head span:last-child,.premium-feature-foot,.premium-feature-foot strong,.premium-project-card h3{color:var(--ink)!important}
+.premium-feature-foot div span,.premium-card-link,.premium-inline-link,.premium-service-row>span,.premium-service-row small,.premium-service-row>svg{color:var(--accent)!important}
+.premium-project-art{background:#45413a!important;color:#f5f0e6!important}
+.premium-art-2{background:#3d4240!important}
+.premium-art-3{background:#4a4038!important}
+.premium-project-art>span,.premium-project-art>svg{color:#e7d4b5!important}
+.premium-art-lines i{background:#d0b58c!important}
+.premium-contact{background:#29272a!important;color:#f1eee7!important}
+.premium-contact h2{color:#f1eee7!important}
+.premium-contact h2 em{color:#d5bd98!important}
+.premium-contact-actions p{color:#c4beb4!important}
+.premium-contact-actions a{color:#e0cba9!important;border-color:#a98c65!important}
+.premium-contact-actions>span{color:#b5aea4!important}
+.footer{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.footer>div:first-child p,.footer-links a,.footer-links button,.footer>small{color:var(--muted)!important}
+.footer-links a:hover,.footer-links button:hover{color:var(--accent)!important}
+.premium-hero-actions .button{background:var(--accent)!important;border-color:var(--accent)!important;color:#fffaf1!important}
+.premium-text-action{color:var(--ink)!important}
+.premium-proof{color:var(--muted)!important}
+.premium-eyebrow{color:var(--accent)!important}
+.premium-project-card>p,.premium-intro,.premium-services-intro>p:not(.premium-eyebrow),.premium-service-row p,.premium-about>div:last-child>p:not(.premium-eyebrow){color:var(--muted)!important}
+.premium-service-row{border-color:var(--line)!important}
+.premium-work,.premium-services{border-color:var(--line)!important}
+.premium-about-mark{border-color:var(--line)!important;color:var(--accent)!important}
+.premium-about-mark span{color:var(--ink)!important}
