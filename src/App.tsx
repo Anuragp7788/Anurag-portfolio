@@ -72,8 +72,19 @@ function Header({ path, navigate, theme, onToggleTheme }: { path: string; naviga
 function Footer({ navigate }: { navigate: (path: string) => void }) {
   return <footer className="footer"><div><span className="wordmark-mark">AP</span><p>Curious about business problems. Serious about evidence.</p></div><div className="footer-links"><a href="mailto:anuragparkhe7755@gmail.com">Email</a><a href="https://www.linkedin.com/in/anuragparkhe" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Anuragp7788" target="_blank" rel="noreferrer">GitHub</a><button onClick={() => navigate("/")}>Back to top ↑</button></div><small>© {new Date().getFullYear()} Anurag Parkhe · Built for clarity, not noise.</small></footer>;
 }
-function ProjectCard({ project, navigate }: { project: Project; navigate: (path: string) => void }) {
-  return <article className="project-card"><button className="project-art project-art-media" onClick={() => navigate(`/projects/${project.slug}`)} aria-label={`Open ${project.title}`}>{project.image ? <img src={project.image} alt={project.imageAlt || project.title} loading="lazy"/> : <div className={`art-pattern art-${project.visual}`}><span>{project.number}</span><div className="art-lines"><i/><i/><i/><i/></div><strong>{project.visualLabel}</strong></div>}<span className="card-open"><ArrowUpRight size={18}/></span></button><div className="project-meta"><span className="eyebrow">{project.category}</span><span className="project-status">{project.status}</span></div><h3>{project.title}</h3><p className="muted">{project.summary}</p><div className="tag-row">{project.tools.slice(0, 4).map(t => <Tag key={t}>{t}</Tag>)}</div><button className="text-link" onClick={() => navigate(`/projects/${project.slug}`)}>Explore case study <ArrowRight size={15}/></button></article>;
+function ProjectCard({ project, navigate, featured = false }: { project: Project; navigate: (path: string) => void; featured?: boolean }) {
+  return <article className={`portfolio-project-card ${featured ? "portfolio-project-featured" : ""}`}>
+    <button className="portfolio-project-visual" onClick={() => navigate(`/projects/${project.slug}`)} aria-label={`Open ${project.title}`}>
+      {project.image ? <img src={project.image} alt={project.imageAlt || project.title} loading="lazy"/> : <div className={`art-pattern art-${project.visual}`}><span>{project.number}</span><div className="art-lines"><i/><i/><i/><i/></div><strong>{project.visualLabel}</strong></div>}
+      <span className="portfolio-project-number">{project.number}</span><span className="portfolio-project-arrow"><ArrowUpRight size={19}/></span>
+    </button>
+    <div className="portfolio-project-copy">
+      <div className="portfolio-project-kicker"><span>{featured ? "FEATURED CASE STUDY" : project.category}</span><span>{project.status.includes("Independent") ? "INDEPENDENT PROJECT" : "PROJECT ANALYSIS"}</span></div>
+      <h3>{project.title}</h3><p>{project.summary}</p>
+      <div className="portfolio-project-tags">{project.tools.slice(0,4).map(t=><Tag key={t}>{t}</Tag>)}</div>
+      <button className="portfolio-project-link" onClick={() => navigate(`/projects/${project.slug}`)}>Explore case study <ArrowUpRight size={16}/></button>
+    </div>
+  </article>;
 }
 function Home({ navigate, onOpenResume }: { navigate: (path: string) => void; onOpenResume: () => void }) {
   const serviceCards = [
@@ -129,7 +140,7 @@ function Projects({ navigate }: { navigate: (path: string) => void }) {
   const [category, setCategory] = useState("All");
   const categories = ["All", ...Array.from(new Set(projects.map(p => p.category)))];
   const filtered = category === "All" ? projects : projects.filter(p => p.category === category);
-  return <main className="page-shell inner-page"><SectionHeading eyebrow="PROJECT LIBRARY / 01" title="Analysis built around real questions." description="Independent case studies across customer behaviour, business intelligence and financial markets. Each explains the question, method, interpretation and limitations—without inventing business impact."/><div className="work-shortcuts"><button onClick={()=>navigate("/dashboards")}><BarChart3 size={17}/> Interactive dashboard <ArrowUpRight size={14}/></button><button onClick={()=>navigate("/presentations")}><Presentation size={17}/> Analytical presentations <ArrowUpRight size={14}/></button></div><div className="filter-row">{categories.map(c=><button key={c} className={category===c?"filter active":"filter"} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="project-grid">{filtered.map(p=><ProjectCard key={p.slug} project={p} navigate={navigate}/>)}</div></main>;
+  return <main className="page-shell inner-page"><SectionHeading eyebrow="PROJECT LIBRARY / 01" title="Analysis built around real questions." description="Independent case studies across customer behaviour, business intelligence and financial markets. Each explains the question, method, interpretation and limitations—without inventing business impact."/><div className="work-shortcuts"><button onClick={()=>navigate("/dashboards")}><BarChart3 size={17}/> Interactive dashboard <ArrowUpRight size={14}/></button><button onClick={()=>navigate("/presentations")}><Presentation size={17}/> Analytical presentations <ArrowUpRight size={14}/></button></div><div className="filter-row">{categories.map(c=><button key={c} className={category===c?"filter active":"filter"} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="portfolio-projects-grid">{filtered.map((p,i)=><ProjectCard key={p.slug} project={p} navigate={navigate} featured={category==="All" && i===0}/>)}</div></main>;
 }
 function ProjectDetail({ slug, navigate }: { slug: string; navigate: (path: string) => void }) {
   const p = projects.find(x => x.slug === slug);
