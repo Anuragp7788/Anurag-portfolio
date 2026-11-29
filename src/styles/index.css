@@ -1069,3 +1069,37 @@ body,#root,.app,.premium-home{background:var(--paper)!important;color:var(--ink)
 .premium-project-art-image img{display:block;width:100%;height:100%;min-height:190px;object-fit:cover;object-position:center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .premium-project-card:hover .premium-project-art-image img{transform:scale(1.035)}
 .project-art-media>img{object-fit:cover}
+
+
+/* Experimental project library: editorial feature + tactile portfolio cards */
+.portfolio-projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;margin-top:12px}
+.portfolio-project-card{position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:5px;background:var(--white);box-shadow:0 12px 34px rgba(20,18,15,.045);opacity:0;animation:projectCardEnter .72s cubic-bezier(.2,.72,.2,1) forwards;transition:transform .38s cubic-bezier(.2,.72,.2,1),border-color .38s,box-shadow .38s}
+.portfolio-project-card:nth-child(1){animation-delay:.04s}.portfolio-project-card:nth-child(2){animation-delay:.12s}.portfolio-project-card:nth-child(3){animation-delay:.2s}.portfolio-project-card:nth-child(4){animation-delay:.28s}.portfolio-project-card:nth-child(5){animation-delay:.36s}
+.portfolio-project-card:hover{transform:translateY(-7px);border-color:color-mix(in srgb,var(--accent) 70%,var(--line));box-shadow:0 26px 65px rgba(20,18,15,.13)}
+.portfolio-project-featured{grid-column:1/-1;display:grid;grid-template-columns:1.12fr .88fr;min-height:370px}
+.portfolio-project-visual{position:relative;display:block;min-width:0;width:100%;height:250px;padding:0;border:0;overflow:hidden;background:var(--surface-soft);text-align:left;cursor:pointer}
+.portfolio-project-featured .portfolio-project-visual{height:100%;min-height:370px}
+.portfolio-project-visual>img{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover;object-position:top center;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .5s}
+.portfolio-project-card:hover .portfolio-project-visual>img{transform:scale(1.045);filter:saturate(1.06)}
+.portfolio-project-visual>.art-pattern{height:100%;min-height:250px;border-radius:0}
+.portfolio-project-featured .portfolio-project-visual>.art-pattern{min-height:370px}
+.portfolio-project-number{position:absolute;left:17px;top:17px;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(22,27,23,.68);color:#f4efe4;font:500 10px var(--mono);backdrop-filter:blur(12px)}
+.portfolio-project-arrow{position:absolute;right:17px;top:17px;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.48);border-radius:50%;background:rgba(22,27,23,.72);color:#f4efe4;transition:transform .3s,background .3s;backdrop-filter:blur(12px)}
+.portfolio-project-card:hover .portfolio-project-arrow{transform:rotate(45deg);background:var(--accent)}
+.portfolio-project-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:24px 25px 26px}
+.portfolio-project-featured .portfolio-project-copy{justify-content:center;padding:clamp(28px,4vw,56px)}
+.portfolio-project-kicker{display:flex;justify-content:space-between;gap:14px;width:100%;color:var(--accent);font:500 9px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.portfolio-project-kicker span:last-child{color:var(--muted);text-align:right}
+.portfolio-project-copy h3{max-width:650px;margin:18px 0 10px;color:var(--ink);font:500 clamp(23px,2.5vw,34px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.035em}
+.portfolio-project-card:not(.portfolio-project-featured) .portfolio-project-copy h3{font-size:clamp(22px,2.2vw,29px)}
+.portfolio-project-copy>p{max-width:590px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.portfolio-project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.portfolio-project-tags .tag{background:var(--surface-soft);border-color:var(--line);color:var(--muted)}
+.portfolio-project-link{display:inline-flex;align-items:center;gap:10px;margin-top:25px;padding:0 0 7px;border:0;border-bottom:1px solid color-mix(in srgb,var(--accent) 65%,transparent);background:none;color:var(--accent);font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:gap .25s}
+.portfolio-project-link:hover{gap:16px}.portfolio-project-link svg{transition:transform .25s}.portfolio-project-link:hover svg{transform:translate(2px,-2px)}
+@keyframes projectCardEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+:root[data-theme="dark"] .portfolio-project-card{box-shadow:0 14px 42px rgba(0,0,0,.14)}
+:root[data-theme="dark"] .portfolio-project-card:hover{box-shadow:0 28px 70px rgba(0,0,0,.28)}
+@media(max-width:900px){.portfolio-project-featured{grid-template-columns:1fr}.portfolio-project-featured .portfolio-project-visual{height:300px;min-height:300px}.portfolio-project-featured .portfolio-project-visual>.art-pattern{min-height:300px}.portfolio-project-featured .portfolio-project-copy{padding:28px}}
+@media(max-width:620px){.portfolio-projects-grid{grid-template-columns:1fr;gap:18px}.portfolio-project-featured{grid-column:auto}.portfolio-project-visual{height:205px}.portfolio-project-visual>.art-pattern{min-height:205px}.portfolio-project-copy{padding:21px}.portfolio-project-featured .portfolio-project-copy{padding:23px}.portfolio-project-kicker{font-size:8px}.portfolio-project-copy h3,.portfolio-project-card:not(.portfolio-project-featured) .portfolio-project-copy h3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.portfolio-project-card{opacity:1;animation:none;transition:none}.portfolio-project-visual>img,.portfolio-project-arrow,.portfolio-project-link,.portfolio-project-link svg{transition:none}}
