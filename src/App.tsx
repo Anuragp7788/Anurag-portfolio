@@ -102,7 +102,7 @@ function Home({ navigate, onOpenResume }: { navigate: (path: string) => void; on
       <div className="premium-section-head"><div><p className="premium-eyebrow">01 / SELECTED WORK</p><h2>Evidence over assumptions.</h2></div><button className="premium-inline-link" onClick={() => navigate("/projects")}>View all projects <ArrowUpRight size={16}/></button></div>
       <div className="premium-project-grid">
         {projects.slice(0,3).map((p,i)=><button className="premium-project-card" key={p.slug} onClick={() => navigate(`/projects/${p.slug}`)}>
-          <div className={`premium-project-art premium-art-${i+1}`}><span>0{i+1}</span><ArrowUpRight size={22}/><div className="premium-art-lines"><i/><i/><i/><i/><i/></div><b>{p.visualLabel}</b></div>
+          <div className={`premium-project-art premium-art-${i+1} premium-project-art-image`}>{p.image ? <img src={p.image} alt={p.imageAlt || p.title} loading="lazy"/> : <><span>0{i+1}</span><ArrowUpRight size={22}/><div className="premium-art-lines"><i/><i/><i/><i/><i/></div><b>{p.visualLabel}</b></>}</div>
           <div className="premium-project-meta"><span>{p.category}</span><span>{p.tools.slice(0,2).join(" · ")}</span></div>
           <h3>{p.title}</h3><p>{p.summary}</p><span className="premium-card-link">Explore case study <ArrowRight size={15}/></span>
         </button>)}
