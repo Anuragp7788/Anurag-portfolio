@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202722"/><stop offset="1" stop-color="#101713"/></linearGradient><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#303b33"/><stop offset="1" stop-color="#242e28"/></linearGradient><linearGradient id="gold" x2="1"><stop stop-color="#c7a982"/><stop offset="1" stop-color="#e1d0ae"/></linearGradient></defs>
+<rect width="1440" height="900" fill="url(#bg)"/><rect x="46" y="42" width="1348" height="816" rx="22" fill="#171e19" stroke="#455247" stroke-width="2"/>
+<text x="88" y="104" fill="#d8c5a4" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">ANURAG PARKHE  /  ANALYTICS PORTFOLIO</text>
+<text x="88" y="190" fill="#f2eee5" font-family="Georgia,serif" font-size="54">Market regime & VWAP</text>
+<text x="90" y="234" fill="#aeb8ac" font-family="Arial,sans-serif" font-size="22">Intraday context · volume-weighted reference · execution review</text>
+<rect x="88" y="290" width="1262" height="430" rx="14" fill="url(#panel)" stroke="#536154"/>
+<text x="128" y="344" fill="#d8c5a4" font-family="Arial" font-size="20">PRICE ACTION / SESSION VIEW</text>
+<g stroke="#435146" stroke-width="1"><path d="M140 420H1300M140 500H1300M140 580H1300M140 660H1300"/></g>
+<path d="M145 590 C220 560 240 610 300 540 S390 510 450 550 S540 450 610 490 S710 430 770 470 S870 420 930 455 S1040 390 1110 430 S1210 380 1290 400" fill="none" stroke="#d6d0bf" stroke-width="5"/>
+<path d="M145 620 C260 600 320 590 420 570 S600 550 700 530 S880 510 980 490 S1160 480 1290 455" fill="none" stroke="#c7a982" stroke-width="5" stroke-dasharray="12 9"/>
+<text x="1100" y="370" fill="#d6d0bf" font-family="Arial" font-size="16">Illustrative price</text><text x="1100" y="398" fill="#c7a982" font-family="Arial" font-size="16">VWAP reference</text>
+<text x="145" y="700" fill="#aeb8ac" font-family="Arial" font-size="15">Trend / volatility / session conditions are evaluated separately from execution rules</text>
+<rect x="88" y="790" width="1264" height="1" fill="#455247"/><text x="88" y="826" fill="#d5bc96" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">ILLUSTRATIVE PROJECT VISUAL · NOT A CAPTURE OF VERIFIED OUTPUT</text>
+</svg>
