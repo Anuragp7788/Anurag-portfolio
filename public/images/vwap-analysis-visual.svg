@@ -2,7 +2,7 @@
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202722"/><stop offset="1" stop-color="#101713"/></linearGradient><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#303b33"/><stop offset="1" stop-color="#242e28"/></linearGradient><linearGradient id="gold" x2="1"><stop stop-color="#c7a982"/><stop offset="1" stop-color="#e1d0ae"/></linearGradient></defs>
 <rect width="1440" height="900" fill="url(#bg)"/><rect x="46" y="42" width="1348" height="816" rx="22" fill="#171e19" stroke="#455247" stroke-width="2"/>
 <text x="88" y="104" fill="#d8c5a4" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">ANURAG PARKHE  /  ANALYTICS PORTFOLIO</text>
-<text x="88" y="190" fill="#f2eee5" font-family="Georgia,serif" font-size="54">Market regime & VWAP</text>
+<text x="88" y="190" fill="#f2eee5" font-family="Georgia,serif" font-size="54">Market regime &amp; VWAP</text>
 <text x="90" y="234" fill="#aeb8ac" font-family="Arial,sans-serif" font-size="22">Intraday context · volume-weighted reference · execution review</text>
 <rect x="88" y="290" width="1262" height="430" rx="14" fill="url(#panel)" stroke="#536154"/>
 <text x="128" y="344" fill="#d8c5a4" font-family="Arial" font-size="20">PRICE ACTION / SESSION VIEW</text>
