@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202722"/><stop offset="1" stop-color="#101713"/></linearGradient><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#303b33"/><stop offset="1" stop-color="#242e28"/></linearGradient><linearGradient id="gold" x2="1"><stop stop-color="#c7a982"/><stop offset="1" stop-color="#e1d0ae"/></linearGradient></defs>
+<rect width="1440" height="900" fill="url(#bg)"/><rect x="46" y="42" width="1348" height="816" rx="22" fill="#171e19" stroke="#455247" stroke-width="2"/>
+<text x="88" y="104" fill="#d8c5a4" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">ANURAG PARKHE  /  ANALYTICS PORTFOLIO</text>
+<text x="88" y="190" fill="#f2eee5" font-family="Georgia,serif" font-size="54">Customer behaviour, made legible</text>
+<text x="90" y="234" fill="#aeb8ac" font-family="Arial,sans-serif" font-size="22">Segmentation workflow · feature space · cohort interpretation</text>
+<rect x="88" y="290" width="390" height="430" rx="14" fill="url(#panel)" stroke="#536154"/><rect x="505" y="290" width="845" height="430" rx="14" fill="url(#panel)" stroke="#536154"/>
+<text x="124" y="340" fill="#d8c5a4" font-family="Arial" font-size="20">FEATURE ENGINEERING</text>
+<rect x="124" y="380" width="318" height="48" rx="8" fill="#39473c"/><text x="148" y="411" fill="#e8e3d8" font-family="Arial" font-size="18">Recency</text><rect x="124" y="452" width="318" height="48" rx="8" fill="#39473c"/><text x="148" y="483" fill="#e8e3d8" font-family="Arial" font-size="18">Frequency</text><rect x="124" y="524" width="318" height="48" rx="8" fill="#39473c"/><text x="148" y="555" fill="#e8e3d8" font-family="Arial" font-size="18">Monetary value</text><rect x="124" y="596" width="318" height="48" rx="8" fill="#39473c"/><text x="148" y="627" fill="#e8e3d8" font-family="Arial" font-size="18">Behaviour signals</text>
+<text x="548" y="340" fill="#d8c5a4" font-family="Arial" font-size="20">PCA / CLUSTER EXPLORATION</text>
+<g opacity=".6" stroke="#647367" stroke-width="2"><path d="M600 660H1280M600 390V660"/></g>
+<g fill="#c7a982"><circle cx="730" cy="480" r="10"/><circle cx="770" cy="510" r="8"/><circle cx="800" cy="460" r="9"/><circle cx="850" cy="530" r="8"/></g><g fill="#91aa91"><circle cx="1010" cy="470" r="10"/><circle cx="1060" cy="500" r="8"/><circle cx="1090" cy="450" r="9"/><circle cx="1140" cy="520" r="8"/></g><g fill="#d5d1c3"><circle cx="900" cy="610" r="9"/><circle cx="950" cy="580" r="8"/><circle cx="990" cy="620" r="9"/><circle cx="1040" cy="590" r="8"/></g>
+<text x="610" y="700" fill="#aeb8ac" font-family="Arial" font-size="15">Conceptual feature-space illustration — no cluster count or model score implied</text>
+<rect x="88" y="790" width="1264" height="1" fill="#455247"/><text x="88" y="826" fill="#d5bc96" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">ILLUSTRATIVE PROJECT VISUAL · NOT A CAPTURE OF VERIFIED OUTPUT</text>
+</svg>
