@@ -64,7 +64,7 @@ const Tag = ({ children }: { children: React.ReactNode }) => <span className="ta
 function Header({ path, navigate, theme, onToggleTheme }: { path: string; navigate: (path: string) => void; theme: "dark" | "light"; onToggleTheme: () => void }) {
   const [open, setOpen] = useState(false);
   return <header className="site-header"><div className="nav-wrap">
-    <button className="wordmark" onClick={() => navigate("/")} aria-label="Go to homepage"><span className="wordmark-mark">AP<span>·</span></span><span className="wordmark-copy"><strong className="wordmark-name">Anurag Parkhe</strong><small>INDEPENDENT ANALYTICS PRACTICE</small></span></button>
+    <button className="wordmark" onClick={() => navigate("/")} aria-label="Go to homepage"><span className="wordmark-mark">AP<span>·</span></span><span className="wordmark-copy"><strong className="wordmark-name">Anurag Parkhe</strong><small>DATA · BUSINESS · STRATEGY</small></span></button>
     <nav className={open ? "nav-links nav-open" : "nav-links"}>{nav.map(item => <button key={item.path} className={path === item.path || (item.path === "/projects" && path.startsWith("/projects")) ? "nav-link active" : "nav-link"} onClick={() => { navigate(item.path); setOpen(false); }}>{item.label}</button>)}</nav>
     <div className="nav-actions"><button className="theme-toggle" onClick={onToggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>{theme === "dark" ? <Sun size={16}/> : <Moon size={16}/>}<span>{theme === "dark" ? "LIGHT" : "DARK"}</span></button><a className="nav-contact" href="mailto:anuragparkhe7755@gmail.com">LET'S TALK <ArrowUpRight size={14}/></a><button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button></div>
   </div></header>;
@@ -72,45 +72,67 @@ function Header({ path, navigate, theme, onToggleTheme }: { path: string; naviga
 function Footer({ navigate }: { navigate: (path: string) => void }) {
   return <footer className="footer"><div><span className="wordmark-mark">AP</span><p>Curious about business problems. Serious about evidence.</p></div><div className="footer-links"><a href="mailto:anuragparkhe7755@gmail.com">Email</a><a href="https://www.linkedin.com/in/anuragparkhe" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Anuragp7788" target="_blank" rel="noreferrer">GitHub</a><button onClick={() => navigate("/")}>Back to top ↑</button></div><small>© {new Date().getFullYear()} Anurag Parkhe · Built for clarity, not noise.</small></footer>;
 }
-function ProjectCard({ project, navigate }: { project: Project; navigate: (path: string) => void }) {
-  return <article className="project-card"><button className="project-art" onClick={() => navigate(`/projects/${project.slug}`)} aria-label={`Open ${project.title}`}><div className={`art-pattern art-${project.visual}`}><span>{project.number}</span><div className="art-lines"><i/><i/><i/><i/></div><strong>{project.visualLabel}</strong></div><span className="card-open"><ArrowUpRight size={18}/></span></button><div className="project-meta"><span className="eyebrow">{project.category}</span><span className="project-status">{project.status}</span></div><h3>{project.title}</h3><p className="muted">{project.summary}</p><div className="tag-row">{project.tools.slice(0, 4).map(t => <Tag key={t}>{t}</Tag>)}</div><button className="text-link" onClick={() => navigate(`/projects/${project.slug}`)}>Explore case study <ArrowRight size={15}/></button></article>;
+function ProjectCard({ project, navigate, featured = false }: { project: Project; navigate: (path: string) => void; featured?: boolean }) {
+  return <article className={`portfolio-project-card ${featured ? "portfolio-project-featured" : ""}`}>
+    <button className="portfolio-project-visual" onClick={() => navigate(`/projects/${project.slug}`)} aria-label={`Open ${project.title}`}>
+      {project.image ? <img src={project.image} alt={project.imageAlt || project.title} loading="lazy"/> : <div className={`art-pattern art-${project.visual}`}><span>{project.number}</span><div className="art-lines"><i/><i/><i/><i/></div><strong>{project.visualLabel}</strong></div>}
+      <span className="portfolio-project-number">{project.number}</span><span className="portfolio-project-arrow"><ArrowUpRight size={19}/></span>
+    </button>
+    <div className="portfolio-project-copy">
+      <div className="portfolio-project-kicker"><span>{featured ? "FEATURED CASE STUDY" : project.category}</span><span>{project.status.includes("Independent") ? "INDEPENDENT PROJECT" : "PROJECT ANALYSIS"}</span></div>
+      <h3>{project.title}</h3><p>{project.summary}</p>
+      <div className="portfolio-project-tags">{project.tools.slice(0,4).map(t=><Tag key={t}>{t}</Tag>)}</div>
+      <button className="portfolio-project-link" onClick={() => navigate(`/projects/${project.slug}`)}>Explore case study <ArrowUpRight size={16}/></button>
+    </div>
+  </article>;
 }
 function Home({ navigate, onOpenResume }: { navigate: (path: string) => void; onOpenResume: () => void }) {
-  return <main className="quiet-home">
-    <section className="quiet-hero page-shell">
-      <div className="quiet-hero-copy">
-        <p className="quiet-kicker"><span/> ANURAG PARKHE <i>·</i> DATA & BUSINESS ANALYTICS</p>
-        <h1>Making data<br/>useful for<br/><em>business decisions.</em></h1>
-        <p className="quiet-intro">I’m an IIT (BHU) graduate with hands-on FinTech analytics experience. I use SQL, Python and visualisation to understand business performance, explore customer and market behaviour, and turn findings into clear, actionable recommendations.</p>
-        <div className="quiet-actions">
-          <Button onClick={() => navigate("/projects")}>Explore my work <ArrowUpRight size={16}/></Button>
-          <button className="quiet-resume-link" onClick={onOpenResume}>View résumé <ArrowUpRight size={15}/></button>
-        </div>
-        <p className="quiet-opportunity-note">Open to full-time roles · Also available for selected freelance projects</p>
-        <div className="quiet-meta"><span>OPEN TO BUSINESS · DATA · OPERATIONS ROLES</span><span>SQL · PYTHON · POWER BI</span></div>
+  const serviceCards = [
+    { number: "01", title: "Business & data analysis", detail: "Sales, customer and operational analysis that turns raw information into clear decisions.", tags: "SQL · Excel · Power BI" },
+    { number: "02", title: "Research & decision support", detail: "Market, competitor and product research with structured findings and practical recommendations.", tags: "Research · Strategy · Reporting" },
+    { number: "03", title: "Workflow automation", detail: "Early-stage automation prototypes for repetitive reporting and information workflows.", tags: "n8n · APIs · Applied AI" },
+  ];
+  return <main className="premium-home">
+    <section className="premium-hero">
+      <div className="premium-hero-copy">
+        <p className="premium-eyebrow"><span/> IIT (BHU) · BUSINESS & DATA ANALYTICS</p>
+        <h1>Clarity from data.<br/><em>Direction for business.</em></h1>
+        <p className="premium-intro">I’m Anurag Parkhe. I combine analytical thinking, business context and practical tools to understand performance, uncover opportunities and support better decisions.</p>
+        <div className="premium-hero-actions"><Button onClick={() => navigate("/projects")}>Explore selected work <ArrowUpRight size={16}/></Button><button className="premium-text-action" onClick={onOpenResume}>View résumé <ArrowUpRight size={15}/></button></div>
+        <div className="premium-proof"><span>SQL / PYTHON / POWER BI</span><i/><span>FINTECH EXPERIENCE</span><i/><span>INDEPENDENT CASE STUDIES</span></div>
       </div>
-      <div className="quiet-hero-space" aria-hidden="true"><span>ANALYTICS</span><i/></div>
+      <button className="premium-feature" onClick={() => navigate("/projects/retail-profitability-inventory-intelligence")} aria-label="Open retail profitability and inventory case study">
+        <div className="premium-feature-head"><span>FEATURED CASE STUDY / 01</span><span>OPEN CASE <ArrowUpRight size={14}/></span></div>
+        <div className="premium-feature-image"><img src="/images/retail-dashboard.webp" alt="Retail analytics Power BI dashboard showing sales, profit, margin and store performance"/></div>
+        <div className="premium-feature-foot"><div><span>RETAIL INTELLIGENCE</span><strong>From sales data to business signals</strong></div><ArrowUpRight size={22}/></div>
+      </button>
+      <div className="premium-hero-index"><span>PORTFOLIO</span><span>2026 — 2027</span></div>
     </section>
 
-    <section className="quiet-selected page-shell">
-      <div className="quiet-section-top"><p className="quiet-label">SELECTED WORK</p><button className="quiet-view-all" onClick={() => navigate("/projects")}>View all projects <ArrowUpRight size={15}/></button></div>
-      <div className="quiet-project-list">
-        {projects.slice(0,3).map((p,i)=><button className="quiet-project-row" key={p.slug} onClick={() => navigate(`/projects/${p.slug}`)}>
-          <span className="quiet-project-index">0{i+1}</span><span className="quiet-project-name">{p.title}<small>{p.category} · {p.tools.slice(0,3).join(" / ")}</small></span><span className="quiet-project-arrow"><ArrowUpRight size={19}/></span>
+    <section className="premium-work">
+      <div className="premium-section-head"><div><p className="premium-eyebrow">01 / SELECTED WORK</p><h2>Evidence over assumptions.</h2></div><button className="premium-inline-link" onClick={() => navigate("/projects")}>View all projects <ArrowUpRight size={16}/></button></div>
+      <div className="premium-project-grid">
+        {projects.slice(0,3).map((p,i)=><button className="premium-project-card" key={p.slug} onClick={() => navigate(`/projects/${p.slug}`)}>
+          <div className={`premium-project-art premium-art-${i+1} premium-project-art-image`}>{p.image ? <img src={p.image} alt={p.imageAlt || p.title} loading="lazy"/> : <><span>0{i+1}</span><ArrowUpRight size={22}/><div className="premium-art-lines"><i/><i/><i/><i/><i/></div><b>{p.visualLabel}</b></>}</div>
+          <div className="premium-project-meta"><span>{p.category}</span><span>{p.tools.slice(0,2).join(" · ")}</span></div>
+          <h3>{p.title}</h3><p>{p.summary}</p><span className="premium-card-link">Explore case study <ArrowRight size={15}/></span>
         </button>)}
       </div>
     </section>
 
-    <section className="quiet-about">
-      <div className="page-shell quiet-about-inner">
-        <p className="quiet-label">A LITTLE ABOUT ME</p>
-        <div><h2>Curious about the problem.<br/><em>Focused on the evidence.</em></h2><p>My background spans engineering, FinTech and independent analytics projects. I’m interested in how customers behave, how products perform and how better analysis can help teams make sharper decisions. I’m also exploring AI and workflow automation to make business processes more efficient.</p><button className="quiet-text-link" onClick={() => navigate("/about")}>More about me <ArrowUpRight size={15}/></button></div>
-      </div>
+    <section className="premium-services">
+      <div className="premium-services-intro"><p className="premium-eyebrow">02 / SERVICES</p><h2>Useful work.<br/><em>Measurable thinking.</em></h2><p>Open to selected freelance projects and collaborations where structured analysis can make a practical difference.</p><button className="premium-inline-link" onClick={() => navigate("/services")}>Explore services <ArrowUpRight size={16}/></button></div>
+      <div className="premium-service-list">{serviceCards.map(item=><button key={item.number} className="premium-service-row" onClick={() => navigate("/services")}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.detail}</p><small>{item.tags}</small></div><ArrowUpRight size={20}/></button>)}</div>
     </section>
 
-    <section className="quiet-contact page-shell">
-      <p className="quiet-label">CAREER & PROJECT ENQUIRIES</p>
-      <div><h2>Open to the right<br/><em>opportunity.</em></h2><div className="quiet-contact-actions"><a href="mailto:anuragparkhe7755@gmail.com?subject=Full-time%20opportunity">Discuss a full-time role <ArrowUpRight size={18}/></a><a href="mailto:anuragparkhe7755@gmail.com?subject=Freelance%20project">Discuss a freelance project <ArrowUpRight size={18}/></a></div></div>
+    <section className="premium-about">
+      <div className="premium-about-mark">AP<span>.</span></div>
+      <div><p className="premium-eyebrow">03 / THE PERSON BEHIND THE WORK</p><h2>Engineering mindset.<br/><em>Commercial curiosity.</em></h2><p>I’m a 2026 B.Tech graduate from IIT (BHU), with experience in FinTech and a strong interest in how products, customers and operations shape business performance. I enjoy turning open-ended questions into structured analysis and clear communication.</p><button className="premium-inline-link" onClick={() => navigate("/about")}>More about me <ArrowUpRight size={16}/></button></div>
+    </section>
+
+    <section className="premium-contact">
+      <div><p className="premium-eyebrow">04 / LET’S WORK TOGETHER</p><h2>Have a question<br/>worth <em>solving?</em></h2></div>
+      <div className="premium-contact-actions"><p>For full-time roles, analytics projects and thoughtful collaborations.</p><a href="mailto:anuragparkhe7755@gmail.com?subject=Opportunity%20or%20project">Start a conversation <ArrowUpRight size={18}/></a><span>ANURAGPARKHE7755@GMAIL.COM</span></div>
     </section>
   </main>;
 }
@@ -118,12 +140,12 @@ function Projects({ navigate }: { navigate: (path: string) => void }) {
   const [category, setCategory] = useState("All");
   const categories = ["All", ...Array.from(new Set(projects.map(p => p.category)))];
   const filtered = category === "All" ? projects : projects.filter(p => p.category === category);
-  return <main className="page-shell inner-page"><SectionHeading eyebrow="PROJECT LIBRARY / 01" title="Analysis built around real questions." description="Independent case studies across customer behaviour, business intelligence and financial markets. Each explains the question, method, interpretation and limitations—without inventing business impact."/><div className="work-shortcuts"><button onClick={()=>navigate("/dashboards")}><BarChart3 size={17}/> Interactive dashboard <ArrowUpRight size={14}/></button><button onClick={()=>navigate("/presentations")}><Presentation size={17}/> Analytical presentations <ArrowUpRight size={14}/></button></div><div className="filter-row">{categories.map(c=><button key={c} className={category===c?"filter active":"filter"} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="project-grid">{filtered.map(p=><ProjectCard key={p.slug} project={p} navigate={navigate}/>)}</div></main>;
+  return <main className="page-shell inner-page"><SectionHeading eyebrow="PROJECT LIBRARY / 01" title="Analysis built around real questions." description="Independent case studies across customer behaviour, business intelligence and financial markets. Each explains the question, method, interpretation and limitations—without inventing business impact."/><div className="work-shortcuts"><button onClick={()=>navigate("/dashboards")}><BarChart3 size={17}/> Interactive dashboard <ArrowUpRight size={14}/></button><button onClick={()=>navigate("/presentations")}><Presentation size={17}/> Analytical presentations <ArrowUpRight size={14}/></button></div><div className="filter-row">{categories.map(c=><button key={c} className={category===c?"filter active":"filter"} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="portfolio-projects-grid">{filtered.map((p,i)=><ProjectCard key={p.slug} project={p} navigate={navigate} featured={category==="All" && i===0}/>)}</div></main>;
 }
 function ProjectDetail({ slug, navigate }: { slug: string; navigate: (path: string) => void }) {
   const p = projects.find(x => x.slug === slug);
   if (!p) return <main className="page-shell inner-page"><h1>Project not found</h1><Button onClick={() => navigate("/projects")}>Back to projects</Button></main>;
-  return <main className="page-shell inner-page"><button className="back-link" onClick={() => navigate("/projects")}><ArrowLeft size={16}/> All projects</button><div className="case-hero"><p className="eyebrow">{p.category} · CASE STUDY</p><h1>{p.title}</h1><p className="lead muted">{p.summary}</p><div className="tag-row">{p.tools.map(t=><Tag key={t}>{t}</Tag>)}</div>{(p.repoUrl || p.dashboardUrl) && <div className="tag-row" style={{marginTop: 18, gap: 18}}>{p.repoUrl && <a className="text-link" href={p.repoUrl} target="_blank" rel="noreferrer"><Github size={16}/> View project repository <ExternalLink size={14}/></a>}{p.dashboardUrl && <a className="text-link" href={p.dashboardUrl} target="_blank" rel="noreferrer"><BarChart3 size={16}/> Open live dashboard <ExternalLink size={14}/></a>}</div>}<div className={`case-art art-pattern art-${p.visual}`}><span>{p.number}</span><div className="art-lines"><i/><i/><i/><i/></div><strong>{p.visualLabel}</strong></div></div><div className="case-grid"><aside className="case-aside"><span className="eyebrow">PROJECT NOTES</span><p><b>Status</b><br/>{p.status}</p><p><b>Tools</b><br/>{p.tools.join(" · ")}</p><p><b>Evidence & scope</b><br/>Independent project. Review the methodology, interpretation and limitations below; verified outputs and code links should accompany future published versions.</p></aside><div className="case-content"><section><p className="eyebrow">01 / BUSINESS QUESTION</p><h2>{p.problem}</h2><p>{p.context}</p></section><section><p className="eyebrow">02 / APPROACH</p><h2>How the analysis is structured</h2><ul className="rich-list">{p.approach.map(x=><li key={x}><Check size={17}/>{x}</li>)}</ul></section><section><p className="eyebrow">03 / WHAT TO LOOK FOR</p><h2>Interpretation and limitations</h2><p>{p.takeaway}</p><div className="note"><Sparkles size={18}/><p>{p.caveat}</p></div></section><section><p className="eyebrow">04 / NEXT ITERATION</p><h2>How I would take it further</h2><ul className="rich-list">{p.nextSteps.map(x=><li key={x}><ArrowUpRight size={17}/>{x}</li>)}</ul></section></div></div><div className="case-next"><span>CONTINUE EXPLORING</span><Button onClick={() => navigate("/dashboards")}>Open interactive dashboards <ArrowRight size={16}/></Button></div></main>;
+  return <main className="page-shell inner-page"><button className="back-link" onClick={() => navigate("/projects")}><ArrowLeft size={16}/> All projects</button><div className="case-hero"><p className="eyebrow">{p.category} · CASE STUDY</p><h1>{p.title}</h1><p className="lead muted">{p.summary}</p><div className="tag-row">{p.tools.map(t=><Tag key={t}>{t}</Tag>)}</div>{(p.repoUrl || p.dashboardUrl) && <div className="tag-row" style={{marginTop: 18, gap: 18}}>{p.repoUrl && <a className="text-link" href={p.repoUrl} target="_blank" rel="noreferrer"><Github size={16}/> View project repository <ExternalLink size={14}/></a>}{p.dashboardUrl && <a className="text-link" href={p.dashboardUrl} target="_blank" rel="noreferrer"><BarChart3 size={16}/> Open live dashboard <ExternalLink size={14}/></a>}</div>}<div className="case-art case-art-media">{p.image ? <img src={p.image} alt={p.imageAlt || p.title}/> : <div className={`art-pattern art-${p.visual}`}><span>{p.number}</span><div className="art-lines"><i/><i/><i/><i/></div><strong>{p.visualLabel}</strong></div>}</div></div><div className="case-grid"><aside className="case-aside"><span className="eyebrow">PROJECT NOTES</span><p><b>Status</b><br/>{p.status}</p><p><b>Tools</b><br/>{p.tools.join(" · ")}</p><p><b>Evidence & scope</b><br/>Independent project. Review the methodology, interpretation and limitations below; verified outputs and code links should accompany future published versions.</p></aside><div className="case-content"><section><p className="eyebrow">01 / BUSINESS QUESTION</p><h2>{p.problem}</h2><p>{p.context}</p></section><section><p className="eyebrow">02 / APPROACH</p><h2>How the analysis is structured</h2><ul className="rich-list">{p.approach.map(x=><li key={x}><Check size={17}/>{x}</li>)}</ul></section><section><p className="eyebrow">03 / WHAT TO LOOK FOR</p><h2>Interpretation and limitations</h2><p>{p.takeaway}</p><div className="note"><Sparkles size={18}/><p>{p.caveat}</p></div></section><section><p className="eyebrow">04 / NEXT ITERATION</p><h2>How I would take it further</h2><ul className="rich-list">{p.nextSteps.map(x=><li key={x}><ArrowUpRight size={17}/>{x}</li>)}</ul></section></div></div><div className="case-next"><span>CONTINUE EXPLORING</span><Button onClick={() => navigate("/dashboards")}>Open interactive dashboards <ArrowRight size={16}/></Button></div></main>;
 }
 
 const dashboardSeries = {
